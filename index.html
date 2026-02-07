@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Message</title>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+:root {
+  --bg1: #ffd6e7;
+  --bg2: #ffeef6;
+  --card: #ffffffcc;
+  --yes: #ff3b7a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, var(--bg2), var(--bg1));
+  font-family: system-ui, sans-serif;
+  padding: 16px;
+}
+
+.card {
+  width: min(720px, 92vw);
+  padding: 26px;
+  background: var(--card);
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 18px 60px rgba(0,0,0,.15);
+}
+
+.art {
+  width: min(260px, 80vw);
+  margin: 0 auto 10px;
+  display: block;
+  border-radius: 16px;
+}
+
+.button-zone {
+  position: relative;
+  width: min(520px, 92%);
+  height: 150px;
+  margin: 0 auto;
+}
+
+button {
+  padding: 14px 22px;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(0,0,0,.14);
+}
+
+#yesBtn {
+  background: var(--yes);
+  color: white;
+}
+
+#noBtn {
+  background: #e5e7eb;
+}
+
+.result, .third-page {
+  display: none;
+  margin-top: 20px;
+}
+
+.fireworks {
+  width: min(320px, 90vw);
+  margin-top: 10px;
+}
+
+/* Page 3 images */
+.photo-row {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.side-photo {
+  width: min(220px, 42vw);
+  border-radius: 16px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.18);
+  object-fit: cover;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confettiCanvas" style="position:fixed;inset:0;pointer-events:none;"></canvas>
+
+<main class="card">
+
+  <!-- ================= PAGE 1 ================= -->
+  <section id="page1">
+
+    <img src="N.png" class="art" alt="Message">
+
+    <h1>
+      Srashti, you've got a new message!<br>
+      Open it! Open it! Open it!
+    </h1>
+
+    <div class="button-zone">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <div class="hint">“No” seems a bit shy 😈</div>
+
+  </section>
+
+
+  <!-- ================= PAGE 2 ================= -->
+  <section class="result" id="result">
+
+	<img src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExNjQ4ZG1zd3BucXprbnFkczJwMm9ibHp4N3l0a3poNThmOThvZ2ZvbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/sbwjM9VRh0mLm/giphy.gif" class="fireworks" alt="GIF">
+
+    <h3>
+      Took your sweet time to press that 'Yes' didn't you??😑 <br>
+      Were you worried about something!?🤷🏻‍♂️ <br>
+      Well you can rest assured this is just a testing of a website I am working on.
+      Nothing to do with you. <br>
+      I just wanna check if everything is working properly. <br>
+      Click the button below please and tell me if it works!🙏🏻
+    </h3>
+
+    <br>
+
+    <button id="testBtn" style="margin-top:20px;">TESTING!</button>
+
+  </section>
+
+
+  <!-- ================= PAGE 3 ================= -->
+  <section class="third-page" id="thirdPage">
+
+    <h2>YAY!!🥳✨🎊<br>Happy Valentine's Week!!😊<br>You Cutie-Frootie!!!🎀</h2>
+
+    <div class="photo-row">
+      <img src="S1.jpeg" class="side-photo">
+      <img src="S2.jpeg" class="side-photo">
+    </div>
+
+    <h2 style="margin-top:20px;">If the Viewer is smiling then the website worked!🙂</h2><br><br>
+    <h3>DISCRETION<br>
+    The viewer should not be alarmed, as this was done by the creator to practice his coding skills.<br>
+    Any and all thoughts behind this are entirely fictional and have no association with reality<br>
+    Viewer's concerns are obviously embedded in the creator's mind with "Clarity"<br><br>Have a great day & week!</h3>
+
+  </section>
+
+</main>
+
+
+<script>
+/* Confetti setup */
+const canvas = document.getElementById("confettiCanvas");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const confettiInstance = confetti.create(canvas, { resize: true });
+
+function fireConfetti() {
+  confettiInstance({
+    particleCount: 250,
+    spread: 120,
+    origin: { y: 0.6 }
+  });
+}
+
+/* Elements */
+const page1 = document.getElementById("page1");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+
+const result = document.getElementById("result");
+const testBtn = document.getElementById("testBtn");
+
+const thirdPage = document.getElementById("thirdPage");
+
+/* No button runs away */
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.position = "absolute";
+  noBtn.style.left = Math.random() * 80 + "%";
+  noBtn.style.top = Math.random() * 80 + "%";
+});
+
+/* YES → Page 2 */
+yesBtn.addEventListener("click", () => {
+  page1.style.display = "none";
+  result.style.display = "block";
+});
+
+/* Page 2 button → Page 3 + Confetti */
+testBtn.addEventListener("click", () => {
+  result.style.display = "none";
+  thirdPage.style.display = "block";
+  fireConfetti();
+});
+</script>
+
+</body>
+</html>
